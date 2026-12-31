@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #fff5e6;
+  background: #251b1c;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* { box-sizing: border-box; }
+html, body, #game { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { touch-action: none; user-select: none; }
+#scene, #scene canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+.hud {
+  position: absolute;
+  inset: max(22px, env(safe-area-inset-top)) 26px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+  text-shadow: 0 2px 8px #34231e;
+}
+.hud-brand { font-size: 13px; font-weight: 700; letter-spacing: .18em; }
+.hud-brand span { color: #ffd18a; }
+.hud-stats { display: flex; gap: 22px; }
+.hud-stats div { display: grid; gap: 3px; text-align: right; }
+.hud-stats span { font-size: 9px; letter-spacing: .16em; opacity: .75; }
+.hud-stats strong { font-size: 17px; }
+.icon-button, .touch-controls button {
+  color: #fff5e6;
+  background: #3f352fc9;
+  border: 1px solid #fff5e655;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.icon-button { width: 42px; height: 42px; font-size: 16px; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(90deg, #1f1a1ab8, #1f1a1a30 72%), linear-gradient(0deg, #1f1a1a80, transparent 70%);
+}
+.panel { width: min(480px, 100%); margin-right: auto; margin-left: clamp(0px, 9vw, 130px); }
+.eyebrow { color: #ffd18a; font-size: 11px; font-weight: 700; letter-spacing: .22em; }
+h1 {
+  margin: 14px 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(44px, 8vw, 76px);
+  line-height: .91;
+  letter-spacing: -.045em;
+}
+h1 span { color: #ffd18a; }
+.panel > p:not(.eyebrow) { max-width: 360px; color: #f2dfc8; font-size: 15px; line-height: 1.6; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 18px; margin: 24px 0 28px; }
+.controls span { color: #f2dfc8; font-size: 10px; letter-spacing: .08em; }
+.controls b { color: #fff; font-size: 12px; margin-right: 4px; }
+.touch-hint { display: none; }
+.primary-button {
+  min-width: 174px;
+  padding: 15px 24px;
+  color: #30221b;
+  background: #ffd18a;
+  border: 0;
+  border-radius: 3px;
+  font: 700 11px 'DM Sans', sans-serif;
+  letter-spacing: .14em;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.primary-button:hover { background: #ffe1ad; transform: translateY(-2px); }
+.graphics-button {
+  display: block;
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  color: #f2dfc8;
+  background: #3f352f88;
+  border: 1px solid #fff5e655;
+  border-radius: 3px;
+  font: 600 9px 'DM Sans', sans-serif;
+  letter-spacing: .12em;
+  cursor: pointer;
+}
+.loading { position: absolute; inset: auto 0 30px; z-index: 4; text-align: center; color: #fff1db; font-size: 10px; letter-spacing: .18em; }
+.touch-controls { display: none; }
+.is-hidden { display: none !important; }
+
+@media (max-width: 700px) {
+  .hud { inset-inline: 16px; align-items: flex-start; }
+  .hud-stats { gap: 12px; }
+  .hud-brand { font-size: 10px; }
+  .hud-stats span { font-size: 8px; }
+  .hud-stats strong { font-size: 12px; }
+  .panel { margin: auto 0 13vh; }
+  .overlay { background: linear-gradient(0deg, #1f1a1ad9, #1f1a1a15 85%); }
+  .touch-hint { display: inline; }
+  .touch-controls {
+    position: absolute;
+    inset: auto 18px max(22px, env(safe-area-inset-bottom));
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    pointer-events: none;
+  }
+  .touch-controls > div { display: flex; gap: 10px; }
+  .touch-controls button { width: 54px; height: 54px; font-size: 27px; pointer-events: auto; }
+  .touch-controls button:active { background: #8b6546; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
